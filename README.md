@@ -1,75 +1,64 @@
-# React + TypeScript + Vite
+# 📝 Exam Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, interactive web-based exam app built with React, TypeScript, and Tailwind CSS. The application allows students to take exams with real-time timers, automatic background saving, graded results, and question review capabilities.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 How to Run the Project
 
-## React Compiler
+Follow these simple steps to run the project locally on your machine:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Prerequisites
+- Make sure you have **Node.js** (v18 or higher) installed.
 
-## Expanding the ESLint configuration
+### Installation & Setup
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. **Clone the repository**:
+   
+   git clone [https://github.com/YoustinaNabil1/exam-system.git]
+   cd exam-system
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+   1- Install dependencies:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+      npm install
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+   2- set Environment Variables:
 
-```
+     Create a .env file in the root folder and add your API URL
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+   3- Start the app:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+     npm run dev
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 
-```
+
+## 🛠️ Tech Stack & Architectural Choices (What & Why)
+
+- React + TypeScript: Type safety for API data models and scalable component state.
+
+- Tailwind CSS: Rapid styling for dark mode, custom glows, and clean UI components.
+
+- React Context API (ExamContext): Global state management for screens, timer, and optimistic autosave.
+
+- Mobile-First App Shell (Container Design): Container layout providing a consistent mobile-app experience across all screens.
+
+
+## 🔮 What I'd Do Next (With More Time)
+If given more time to extend this project, I would implement:
+
+- PDF Report Export & Social Share:
+
+Allow students to download a detailed summary of their performance as a PDF report or share their score card.
+
+
+- Offline Mode (PWA & LocalStorage Caching):
+
+Cache exam data locally so students can continue answering questions even if they briefly lose their internet connection.
+
+- Enhanced Analytics & Charts:
+
+Integrate visual statistics (e.g., performance per topic or time spent per question) on the Result Screen using Chart.js or Recharts.
+
+- Comprehensive Testing:
+
+Add unit tests with Vitest / React Testing Library for the ExamContext logic.
